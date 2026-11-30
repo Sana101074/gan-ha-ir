@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>שילוט ב"גן העיר" בראשון לציון</title>
+  <style>
+    :root {
+      --bg: #f4f7f4;
+      --card: #ffffff;
+      --text: #1b2820;
+      --muted: #526358;
+      --primary: #216e45;
+      --primary-dark: #175032;
+      --primary-soft: #e6f2ec;
+      --accent: #b45309;
+      --accent-soft: #fef3c7;
+      --border: #d5e0d9;
+      --danger: #b91c1c;
+      --radius: 16px;
+      --shadow: 0 6px 20px rgba(27, 40, 32, 0.07);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Heebo", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding: 14px;
+    }
+
+    .container {
+      max-width: 680px;
+      margin: 0 auto 40px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 1.55rem;
+      line-height: 1.25;
+      color: var(--text);
+    }
+
+    .subtitle {
+      margin: 0 0 12px;
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+
+    .whatsapp-banner {
+      background: #ecfdf5;
+      border: 1px solid #86efac;
+      color: #14532d;
+      border-radius: 12px;
+      padding: 11px 14px;
+      font-size: 0.94rem;
+      font-weight: 600;
+      margin-top: 10px;
+    }
+
+    .fallback-note {
+      background: var(--accent-soft);
+      border: 1px solid #fcd34d;
+      color: #78350f;
+      border-radius: 12px;
+      padding: 11px 14px;
+      font-size: 0.9rem;
+      margin-top: 10px;
+    }
+
+    .progress-wrap {
+      margin-top: 14px;
+    }
+
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.92rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--primary-dark);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 12px;
+      background: #e2ebe5;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      transition: width 0.25s ease;
+      border-radius: 999px;
+    }
+
+    .save-status {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 6px;
+      min-height: 1.2em;
+    }
+
+    .task-num {
+      display: inline-block;
+      background: var(--primary);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .task-title {
+      margin: 0 0 8px;
+      font-size: 1.15rem;
+      color: var(--text);
+    }
+
+    .task-desc {
+      margin: 0 0 12px;
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.95rem;
+      margin-bottom: 6px;
+      margin-top: 10px;
+    }
+
+    input[type="text"],
+    textarea {
+      width: 100%;
+      font-family: inherit;
+      font-size: 1rem;
+      padding: 11px 13px;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      background: #fcfdfb;
+      color: var(--text);
+    }
+
+    input[type="text"]:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: #ffffff;
+    }
+
+    textarea {
+      min-height: 78px;
+      resize: vertical;
+    }
+
+    .photo-box {
+      background: #f8fbf9;
+      border: 1.5px dashed #9fc2ad;
+      border-radius: 14px;
+      padding: 12px;
+      margin-top: 10px;
+    }
+
+    .photo-label {
+      margin-top: 0;
+      color: var(--primary-dark);
+    }
+
+    .file-input {
+      width: 100%;
+      font-size: 0.95rem;
+      margin-top: 6px;
+    }
+
+    .preview-wrap {
+      margin-top: 10px;
+    }
+
+    .preview-img {
+      display: block;
+      max-width: 100%;
+      max-height: 250px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      object-fit: cover;
+    }
+
+    .remove-btn {
+      margin-top: 8px;
+      background: #fee2e2;
+      color: var(--danger);
+      border: 1px solid #fca5a5;
+      border-radius: 10px;
+      padding: 7px 12px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    button.primary-btn {
+      flex: 1 1 200px;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      padding: 13px 16px;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    button.primary-btn:hover {
+      background: var(--primary-dark);
+    }
+
+    button.secondary-btn {
+      background: #eef3f0;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 16px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    button.danger-outline {
+      background: #fff;
+      color: var(--danger);
+      border: 1px solid #fca5a5;
+      border-radius: 12px;
+      padding: 13px 16px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .summary-card {
+      display: none;
+      border: 2px solid var(--primary);
+    }
+
+    .summary-card.visible {
+      display: block;
+    }
+
+    .summary-item {
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .summary-item:last-of-type {
+      border-bottom: none;
+    }
+
+    .summary-q {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--primary-dark);
+      margin-bottom: 4px;
+    }
+
+    .summary-a {
+      white-space: pre-wrap;
+      font-size: 0.96rem;
+    }
+
+    .summary-img {
+      margin-top: 8px;
+      max-width: 100%;
+      max-height: 220px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1b2820;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      z-index: 50;
+    }
+
+    .toast.show {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <div class="badge">פעילות שטח • אזור הגן</div>
+      <h1>שילוט ב"גן העיר" בראשון לציון</h1>
+      <p class="subtitle">
+        טופס למילוי בטלפון במהלך הסיור בגן. קראו את השלטים במרחב הפתוח וענו בקצרה ובהירות.
+        בכל משימת שילוט נסו לצלם <strong>שלט אחר</strong> כדי שיהיה אוסף שלטים מגוון.
+      </p>
+
+      <div class="whatsapp-banner">
+        📱 בסיום המילוי: פתחו את הסיכום, צלמו מסך (או צלמו את המסך) ושלחו את התמונה לקבוצת הוואטסאפ.
+      </div>
+
+      <div class="fallback-note">
+        הערה: אם שלט מסוים חסר או קשה לקריאה, אפשר לצלם שלט אחר באזור ולכתוב מה מצאתם בו.
+      </div>
+
+      <div class="progress-wrap">
+        <div class="progress-header">
+          <span id="progressText">התקדמות: 0 מתוך 6 חלקים הושלמו</span>
+          <span id="progressPercent">0%</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <div class="save-status" id="saveStatus">התשובות נשמרות אוטומטית במכשיר זה</div>
+      </div>
+    </div>
+
+    <form id="gardenForm">
+      <!-- שם התלמיד/ה -->
+      <div class="card">
+        <span class="task-num">פרטים</span>
+        <h2 class="task-title">השם שלי</h2>
+        <label for="studentName">שם מלא (או שם פרטי)</label>
+        <input type="text" id="studentName" name="studentName" placeholder="לדוגמה: נועה כהן" autocomplete="name" />
+      </div>
+
+      <!-- משימה 1 -->
+      <div class="card">
+        <span class="task-num">משימה 1</span>
+        <h2 class="task-title">מצא שלט שמציין שם של גן, אנדרטה או אתר הנצחה</h2>
+
+        <div class="photo-box">
+          <label for="photo1" class="photo-label">צלם את השלט</label>
+          <input type="file" id="photo1" class="file-input" accept="image/*" capture="environment" />
+          <div class="preview-wrap" id="preview1"></div>
+        </div>
+
+        <label for="task1Name">מה השם המדויק שמופיע על השלט?</label>
+        <input type="text" id="task1Name" name="task1Name" placeholder="העתיקו את השם מהשלט" />
+
+        <label for="task1About">על מי או על מה השלט מספר? (מילה או שתיים)</label>
+        <input type="text" id="task1About" name="task1About" placeholder="לדוגמה: חללי מערכות / מייסדי העיר" />
+      </div>
+
+      <!-- משימה 2 -->
+      <div class="card">
+        <span class="task-num">משימה 2</span>
+        <h2 class="task-title">מצא שלט שמופיע עליו תאריך, שנה או מספר</h2>
+
+        <div class="photo-box">
+          <label for="photo2" class="photo-label">צלם את השלט</label>
+          <input type="file" id="photo2" class="file-input" accept="image/*" capture="environment" />
+          <div class="preview-wrap" id="preview2"></div>
+        </div>
+
+        <label for="task2Number">מה המספר, השנה או התאריך שמצאתם?</label>
+        <input type="text" id="task2Number" name="task2Number" placeholder="לדוגמה: 1948 או 12" />
+
+        <label for="task2Meaning">מה המספר או התאריך הזה מייצג לפי השלט?</label>
+        <textarea id="task2Meaning" name="task2Meaning" placeholder="כתבו במשפט קצר מה כתוב ליד המספר או התאריך"></textarea>
+      </div>
+
+      <!-- משימה 3 -->
+      <div class="card">
+        <span class="task-num">משימה 3</span>
+        <h2 class="task-title">מצא שלט שקשור להכוונה, חניה, נגישות או כללי התנהגות</h2>
+
+        <div class="photo-box">
+          <label for="photo3" class="photo-label">צלם את השלט</label>
+          <input type="file" id="photo3" class="file-input" accept="image/*" capture="environment" />
+          <div class="preview-wrap" id="preview3"></div>
+        </div>
+
+        <label for="task3Location">איפה השלט ממוקם?</label>
+        <input type="text" id="task3Location" name="task3Location" placeholder="לדוגמה: ליד השביל / בכניסה לגן" />
+
+        <label for="task3Audience">למי השלט מיועד?</label>
+        <input type="text" id="task3Audience" name="task3Audience" placeholder="לדוגמה: להולכי רגל, לנהגים או למבקרים" />
+      </div>
+
+      <!-- משימה 4 -->
+      <div class="card">
+        <span class="task-num">משימה 4</span>
+        <h2 class="task-title">מצא שלט אחר בגן שיש בו מידע חדש שלא הכרת</h2>
+
+        <div class="photo-box">
+          <label for="photo4" class="photo-label">צלם את השלט</label>
+          <input type="file" id="photo4" class="file-input" accept="image/*" capture="environment" />
+          <div class="preview-wrap" id="preview4"></div>
+        </div>
+
+        <label for="task4Learned">מידע חדש שלמדתי על ראשון לציון:</label>
+        <textarea id="task4Learned" name="task4Learned" placeholder="כתבו מה חדש שלמדתם מהשלט על ראשון לציון"></textarea>
+      </div>
+
+      <!-- משימה 5 -->
+      <div class="card">
+        <span class="task-num">משימה 5</span>
+        <h2 class="task-title">צלם משהו שמעניין אותך או יפה בעיניך בפארק.</h2>
+
+        <div class="photo-box">
+          <label for="photo5" class="photo-label">העלאה או צילום תמונה בפארק</label>
+          <input type="file" id="photo5" class="file-input" accept="image/*" capture="environment" />
+          <div class="preview-wrap" id="preview5"></div>
+        </div>
+
+        <label for="task5Reason">למה בחרתם דווקא בדבר הזה?</label>
+        <textarea id="task5Reason" name="task5Reason" placeholder="כתבו משפט קצר שמסביר את הבחירה שלכם"></textarea>
+      </div>
+
+      <!-- כפתורי פעולה -->
+      <div class="card">
+        <div class="actions-row">
+          <button type="button" class="primary-btn" id="showSummaryBtn">הצג סיכום לשליחה בוואטסאפ</button>
+          <button type="button" class="secondary-btn" id="copyTextBtn">העתק סיכום טקסט</button>
+          <button type="button" class="danger-outline" id="resetBtn">איפוס טופס</button>
+        </div>
+      </div>
+    </form>
+
+    <!-- תצוגת סיכום -->
+    <div class="card summary-card" id="summaryCard">
+      <div class="badge">סיכום תשובות</div>
+      <h2 class="task-title">סיכום המילוי שלי</h2>
+      <div class="whatsapp-banner">
+        צלמו מסך של הסיכום הזה ושלחו לקבוצת הוואטסאפ.
+      </div>
+      <div id="summaryContent"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const STORAGE_KEY = "rishon_garden_signs_form_v1";
+
+    const textFields = [
+      "studentName",
+      "task1Name",
+      "task1About",
+      "task2Number",
+      "task2Meaning",
+      "task3Location",
+      "task3Audience",
+      "task4Learned",
+      "task5Reason"
+    ];
+
+    const photoIds = ["photo1", "photo2", "photo3", "photo4", "photo5"];
+
+    let formState = {
+      studentName: "",
+      task1Name: "",
+      task1About: "",
+      task2Number: "",
+      task2Meaning: "",
+      task3Location: "",
+      task3Audience: "",
+      task4Learned: "",
+      task5Reason: "",
+      photos: {
+        photo1: "",
+        photo2: "",
+        photo3: "",
+        photo4: "",
+        photo5: ""
+      }
+    };
+
+    const toastEl = document.getElementById("toast");
+    const saveStatusEl = document.getElementById("saveStatus");
+
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add("show");
+      setTimeout(() => toastEl.classList.remove("show"), 2200);
+    }
+
+    function saveToStorage() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(formState));
+        saveStatusEl.textContent = "נשמר אוטומטית במכשיר זה";
+      } catch (e) {
+        saveStatusEl.textContent = "התשובות מוצגות כעת (אחסון התמונות במכשיר מלא או מוגבל)";
+      }
+    }
+
+    function loadFromStorage() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        formState = {
+          ...formState,
+          ...parsed,
+          photos: {
+            ...formState.photos,
+            ...(parsed.photos || {})
+          }
+        };
+      } catch (e) {
+        // ignore storage errors
+      }
+    }
+
+    function renderAllPreviews() {
+      photoIds.forEach((id) => {
+        const num = id.replace("photo", "");
+        const wrap = document.getElementById("preview" + num);
+        const dataUrl = formState.photos[id];
+        if (dataUrl) {
+          wrap.innerHTML = `
+            <img src="${dataUrl}" alt="תמונה למשימה ${num}" class="preview-img" />
+            <button type="button" class="remove-btn" data-remove-photo="${id}">הסר תמונה</button>
+          `;
+        } else {
+          wrap.innerHTML = "";
+        }
+      });
+
+      document.querySelectorAll("[data-remove-photo]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = btn.getAttribute("data-remove-photo");
+          formState.photos[id] = "";
+          const input = document.getElementById(id);
+          if (input) input.value = "";
+          renderAllPreviews();
+          updateProgress();
+          saveToStorage();
+        });
+      });
+    }
+
+    function compressImage(file, maxWidth = 900, quality = 0.72) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = (event) => {
+          const img = new Image();
+          img.onload = () => {
+            const scale = img.width > maxWidth ? maxWidth / img.width : 1;
+            const canvas = document.createElement("canvas");
+            canvas.width = Math.round(img.width * scale);
+            canvas.height = Math.round(img.height * scale);
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL("image/jpeg", quality));
+          };
+          img.onerror = reject;
+          img.src = event.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function updateProgress() {
+      const checks = [
+        Boolean(formState.studentName.trim()),
+        Boolean(formState.task1Name.trim() || formState.task1About.trim() || formState.photos.photo1),
+        Boolean(formState.task2Number.trim() || formState.task2Meaning.trim() || formState.photos.photo2),
+        Boolean(formState.task3Location.trim() || formState.task3Audience.trim() || formState.photos.photo3),
+        Boolean(formState.task4Learned.trim() || formState.photos.photo4),
+        Boolean(formState.task5Reason.trim() || formState.photos.photo5)
+      ];
+
+      const completed = checks.filter(Boolean).length;
+      const total = checks.length;
+      const pct = Math.round((completed / total) * 100);
+
+      document.getElementById("progressText").textContent =
+        `התקדמות: ${completed} מתוך ${total} חלקים הושלמו`;
+      document.getElementById("progressPercent").textContent = `${pct}%`;
+      document.getElementById("progressFill").style.width = `${pct}%`;
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function buildSummaryText() {
+      const lines = [
+        'שילוט ב"גן העיר" בראשון לציון',
+        `שם: ${formState.studentName.trim() || "לא צוין"}`,
+        "",
+        `1. שם גן / אנדרטה / הנצחה: ${formState.task1Name.trim() || "—"}`,
+        `על מי או מה: ${formState.task1About.trim() || "—"}`,
+        `תמונת שלט 1: ${formState.photos.photo1 ? "צורפה" : "לא צורפה"}`,
+        "",
+        `2. מספר / שנה / תאריך: ${formState.task2Number.trim() || "—"}`,
+        `מה מייצג: ${formState.task2Meaning.trim() || "—"}`,
+        `תמונת שלט 2: ${formState.photos.photo2 ? "צורפה" : "לא צורפה"}`,
+        "",
+        `3. מיקום השלט: ${formState.task3Location.trim() || "—"}`,
+        `למי מיועד: ${formState.task3Audience.trim() || "—"}`,
+        `תמונת שלט 3: ${formState.photos.photo3 ? "צורפה" : "לא צורפה"}`,
+        "",
+        `4. מידע חדש שלמדתי על ראשון לציון: ${formState.task4Learned.trim() || "—"}`,
+        `תמונת שלט 4: ${formState.photos.photo4 ? "צורפה" : "לא צורפה"}`,
+        "",
+        `5. משהו מעניין או יפה בפארק: ${formState.task5Reason.trim() || "—"}`,
+        `תמונה מפארק: ${formState.photos.photo5 ? "צורפה" : "לא צורפה"}`
+      ];
+      return lines.join("
+");
+    }
+
+    function renderSummaryCard() {
+      const summaryCard = document.getElementById("summaryCard");
+      const summaryContent = document.getElementById("summaryContent");
+
+      const items = [
+        {
+          q: "שם",
+          a: formState.studentName.trim() || "לא צוין",
+          img: ""
+        },
+        {
+          q: "משימה 1 – שם אתר/הנצחה ועל מי או מה",
+          a: `שם: ${formState.task1Name.trim() || "—"}
+על מי/מה: ${formState.task1About.trim() || "—"}`,
+          img: formState.photos.photo1
+        },
+        {
+          q: "משימה 2 – מספר/שנה/תאריך ומשמעות",
+          a: `מספר/תאריך: ${formState.task2Number.trim() || "—"}
+מה מייצג: ${formState.task2Meaning.trim() || "—"}`,
+          img: formState.photos.photo2
+        },
+        {
+          q: "משימה 3 – הכוונה, חניה, נגישות או כללי התנהגות",
+          a: `מיקום: ${formState.task3Location.trim() || "—"}
+למי מיועד: ${formState.task3Audience.trim() || "—"}`,
+          img: formState.photos.photo3
+        },
+        {
+          q: "משימה 4 – מידע חדש שלמדתי על ראשון לציון",
+          a: formState.task4Learned.trim() || "—",
+          img: formState.photos.photo4
+        },
+        {
+          q: "משימה 5 – משהו מעניין או יפה בפארק",
+          a: formState.task5Reason.trim() || "—",
+          img: formState.photos.photo5
+        }
+      ];
+
+      summaryContent.innerHTML = items
+        .map(
+          (item) => `
+          <div class="summary-item">
+            <div class="summary-q">${escapeHtml(item.q)}</div>
+            <div class="summary-a">${escapeHtml(item.a)}</div>
+            ${item.img ? `<img src="${item.img}" alt="${escapeHtml(item.q)}" class="summary-img" />` : ""}
+          </div>
+        `
+        )
+        .join("");
+
+      summaryCard.classList.add("visible");
+      summaryCard.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    loadFromStorage();
+
+    textFields.forEach((field) => {
+      const el = document.getElementById(field);
+      if (!el) return;
+      el.value = formState[field] || "";
+      el.addEventListener("input", () => {
+        formState[field] = el.value;
+        updateProgress();
+        saveToStorage();
+      });
+    });
+
+    photoIds.forEach((id) => {
+      const input = document.getElementById(id);
+      if (!input) return;
+      input.addEventListener("change", async (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        try {
+          const compressed = await compressImage(file);
+          formState.photos[id] = compressed;
+          renderAllPreviews();
+          updateProgress();
+          saveToStorage();
+          showToast("התמונה נוספה");
+        } catch (err) {
+          showToast("לא ניתן לטעון את התמונה");
+        }
+      });
+    });
+
+    renderAllPreviews();
+    updateProgress();
+
+    document.getElementById("showSummaryBtn").addEventListener("click", () => {
+      renderSummaryCard();
+    });
+
+    document.getElementById("copyTextBtn").addEventListener("click", async () => {
+      const text = buildSummaryText();
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast("הסיכום הועתק");
+      } catch (e) {
+        renderSummaryCard();
+        showToast("אפשר לצלם מסך מהסיכום למטה");
+      }
+    });
+
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      const ok = confirm("האם למחוק את כל התשובות והתמונות ולהתחיל מחדש?");
+      if (!ok) return;
+      formState = {
+        studentName: "",
+        task1Name: "",
+        task1About: "",
+        task2Number: "",
+        task2Meaning: "",
+        task3Location: "",
+        task3Audience: "",
+        task4Learned: "",
+        task5Reason: "",
+        photos: {
+          photo1: "",
+          photo2: "",
+          photo3: "",
+          photo4: "",
+          photo5: ""
+        }
+      };
+      textFields.forEach((field) => {
+        const el = document.getElementById(field);
+        if (el) el.value = "";
+      });
+      photoIds.forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.value = "";
+      });
+      localStorage.removeItem(STORAGE_KEY);
+      renderAllPreviews();
+      updateProgress();
+      document.getElementById("summaryCard").classList.remove("visible");
+      showToast("הטופס אופס");
+    });
+  </script>
+</body>
+</html>
